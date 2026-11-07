@@ -33,7 +33,7 @@
       </developer>
    </developers>
    <properties>
-      <revision>2.2.0-RC.1</revision>
+      <revision>2.2.1</revision>
       <maven.compiler.release>21</maven.compiler.release>
       <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
       <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
