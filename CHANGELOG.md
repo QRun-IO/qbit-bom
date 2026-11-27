@@ -7,7 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0-RC.1] - 2026-11-27
+
 ### Changed
+- QQQ BOM (`qqq.version`) is now 4.1.0-RC.40 (was 4.1.0-RC.25).
+- Parent and `qbit-guardrails` revision is 2.3.0-RC.1; `qbit.guardrails.version` points at the same release so the published parent resolves its guardrails dependency.
 - G1 default API packages include qbit-assistant's published provider SPI, `com.kingsrook.qbits.assistant.spi`; artifact `com.kingsrook.qbits:qbit-assistant-provider-api` is already covered by `com.kingsrook.qbits:*-api`. Assistant implementation packages remain forbidden.
 - G1 default allow-lists include qbit-email's published API: artifact `com.kingsrook.qbits:qbit-email` and package `com.kingsrook.qbits.email.api` (as for qbit-object-storage), so consumers need no per-repo allow-list.
 
