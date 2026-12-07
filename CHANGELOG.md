@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0-RC.2] - 2026-12-07
+
+### Changed
+- QQQ BOM (`qqq.version`) is now 4.1.0-RC.41 (was 4.1.0-RC.40).
+- Parent and `qbit-guardrails` revision is 2.3.0-RC.2; `qbit.guardrails.version` points at the same release.
+
 ## [2.3.0-RC.1] - 2026-11-27
 
 ### Changed
