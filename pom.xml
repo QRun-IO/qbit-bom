@@ -48,12 +48,12 @@
       <qbit.noticesDirectory>${project.basedir}</qbit.noticesDirectory>
 
       <!-- use revision property in children -->
-      <revision>2.3.0-RC.2</revision>
+      <revision>3.0.0-RC.1</revision>
       <!-- QQQ line every qbit builds against (Gitea registry); children may override. -->
-      <qqq.version>4.1.0-RC.41</qqq.version>
+      <qqq.version>4.3.0-RC.1</qqq.version>
       <!-- Do not use revision here: children override it with their own version. -->
-      <qbit.guardrails.version>2.3.0-RC.2</qbit.guardrails.version>
-      <qbit.guardrails.enforce>false</qbit.guardrails.enforce>
+      <qbit.guardrails.version>3.0.0-RC.1</qbit.guardrails.version>
+      <qbit.guardrails.enforce>true</qbit.guardrails.enforce>
       <qbit.guardrails.allowedQbitArtifacts>com.kingsrook.qbits:qbit-object-storage,com.kingsrook.qbits:qbit-email,com.kingsrook.qbits:*-api</qbit.guardrails.allowedQbitArtifacts>
       <qbit.guardrails.allowedApiPackages>com.kingsrook.qbits.objectstorage.api,com.kingsrook.qbits.email.api,com.kingsrook.qbits.assistant.spi</qbit.guardrails.allowedApiPackages>
       <qbit.guardrails.strictUiApiRoutes>false</qbit.guardrails.strictUiApiRoutes>
@@ -100,6 +100,58 @@
          </testResource>
       </testResources>
       <plugins>
+         <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>flatten-maven-plugin</artifactId>
+            <version>1.7.3</version>
+            <configuration>
+               <flattenMode>resolveCiFriendliesOnly</flattenMode>
+               <updatePomFile>true</updatePomFile>
+               <flattenedPomFilename>target/flattened-pom.xml</flattenedPomFilename>
+            </configuration>
+            <executions>
+               <execution>
+                  <id>flatten</id>
+                  <phase>process-resources</phase>
+                  <goals><goal>flatten</goal></goals>
+               </execution>
+            </executions>
+         </plugin>
+         <!-- The guardrails JAR carries the shared rules, including for standalone consumers. -->
+         <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-checkstyle-plugin</artifactId>
+            <version>3.6.0</version>
+            <dependencies>
+               <dependency>
+                  <groupId>com.puppycrawl.tools</groupId>
+                  <artifactId>checkstyle</artifactId>
+                  <version>14.3.0</version>
+               </dependency>
+               <dependency>
+                  <groupId>com.kingsrook</groupId>
+                  <artifactId>qbit-guardrails</artifactId>
+                  <version>${qbit.guardrails.version}</version>
+                  <exclusions>
+                     <exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion>
+                  </exclusions>
+               </dependency>
+            </dependencies>
+            <executions>
+               <execution>
+                  <id>qbit-checkstyle</id>
+                  <phase>validate</phase>
+                  <goals><goal>check</goal></goals>
+                  <configuration>
+                     <configLocation>com/kingsrook/qbits/guardrails/checkstyle.xml</configLocation>
+                     <includeTestSourceDirectory>true</includeTestSourceDirectory>
+                     <consoleOutput>true</consoleOutput>
+                     <violationSeverity>warning</violationSeverity>
+                     <failOnViolation>true</failOnViolation>
+                  </configuration>
+               </execution>
+            </executions>
+         </plugin>
          <!-- Source and Javadoc archives also consume Maven's shared archive resources. -->
          <plugin>
             <groupId>org.apache.maven.plugins</groupId>
@@ -135,10 +187,9 @@
             <plugin>
                <groupId>org.apache.maven.plugins</groupId>
                <artifactId>maven-compiler-plugin</artifactId>
-               <version>3.11.0</version>
+               <version>3.14.1</version>
                <configuration>
-                  <source>${java.version}</source>
-                  <target>${java.version}</target>
+                  <release>${java.version}</release>
                </configuration>
             </plugin>
             <!-- Add other shared plugin configs here if desired -->
@@ -150,7 +201,7 @@
       <profile>
          <id>qbit-guardrails</id>
          <activation>
-            <property><name>!qbit.guardrails.skip</name></property>
+            <property><name>qbit.guardrails.skip</name><value>!true</value></property>
          </activation>
          <dependencies>
             <dependency>
