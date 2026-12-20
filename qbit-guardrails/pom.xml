@@ -33,7 +33,7 @@
       </developer>
    </developers>
    <properties>
-      <revision>3.0.0-RC.1</revision>
+      <revision>3.0.0</revision>
       <maven.compiler.release>21</maven.compiler.release>
       <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
       <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
@@ -61,6 +61,21 @@
       </dependency>
    </dependencies>
    <build>
+      <!-- Guardrails cannot inherit the parent that depends on it. -->
+      <resources>
+         <resource>
+            <directory>src/main/resources</directory>
+         </resource>
+         <resource>
+            <directory>${project.basedir}/..</directory>
+            <targetPath>META-INF</targetPath>
+            <includes>
+               <include>LICENSE</include>
+               <include>NOTICE</include>
+            </includes>
+            <filtering>false</filtering>
+         </resource>
+      </resources>
       <plugins>
          <plugin>
             <groupId>org.codehaus.mojo</groupId>

@@ -7,10 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0]
+
 ### Changed
-- Prepare parent and guardrails 3.0.0-RC.1 with the QQQ 4.3.0-RC.1 BOM and Java 21 release targeting.
+- Pair the build parent and guardrails 3.0.0 with the QQQ 4.3.1 BOM and Java 21 release targeting.
 - Enforce the architecture checks by default. Setting `qbit.guardrails.skip=false` now keeps them enabled.
 - Load Checkstyle 14.3.0 rules from the guardrails JAR during validation, including test sources.
+- Include the repository LICENSE and NOTICE in the guardrails JAR.
 - Resolve Maven revision placeholders before installation and verify the installed parent with a standalone consumer.
 
 ## [2.3.0-RC.2] - 2026-12-07

@@ -48,11 +48,11 @@
       <qbit.noticesDirectory>${project.basedir}</qbit.noticesDirectory>
 
       <!-- use revision property in children -->
-      <revision>3.0.0-RC.1</revision>
+      <revision>3.0.0</revision>
       <!-- QQQ line every qbit builds against (Gitea registry); children may override. -->
-      <qqq.version>4.3.0-RC.1</qqq.version>
+      <qqq.version>4.3.1</qqq.version>
       <!-- Do not use revision here: children override it with their own version. -->
-      <qbit.guardrails.version>3.0.0-RC.1</qbit.guardrails.version>
+      <qbit.guardrails.version>3.0.0</qbit.guardrails.version>
       <qbit.guardrails.enforce>true</qbit.guardrails.enforce>
       <qbit.guardrails.allowedQbitArtifacts>com.kingsrook.qbits:qbit-object-storage,com.kingsrook.qbits:qbit-email,com.kingsrook.qbits:*-api</qbit.guardrails.allowedQbitArtifacts>
       <qbit.guardrails.allowedApiPackages>com.kingsrook.qbits.objectstorage.api,com.kingsrook.qbits.email.api,com.kingsrook.qbits.assistant.spi</qbit.guardrails.allowedApiPackages>

@@ -1,6 +1,6 @@
 # QBit Build Parent
 
-The local **3.0.0-RC.1** candidate pairs `com.kingsrook:qbit-build-parent` with `com.kingsrook:qbit-guardrails` at the same version. It imports `com.kingsrook.qqq:qqq-bom-pom:4.3.0-RC.1`. These candidate coordinates require a local installation or a staging registry.
+Version **3.0.0** pairs `com.kingsrook:qbit-build-parent` with `com.kingsrook:qbit-guardrails` at the same version. It imports `com.kingsrook.qqq:qqq-bom-pom:4.3.1`.
 
 ## Use the parent
 
@@ -8,7 +8,7 @@ The local **3.0.0-RC.1** candidate pairs `com.kingsrook:qbit-build-parent` with 
 <parent>
    <groupId>com.kingsrook</groupId>
    <artifactId>qbit-build-parent</artifactId>
-   <version>3.0.0-RC.1</version>
+   <version>3.0.0</version>
    <relativePath/>
 </parent>
 
@@ -24,18 +24,18 @@ The local **3.0.0-RC.1** candidate pairs `com.kingsrook:qbit-build-parent` with 
 </dependencies>
 ```
 
-Use Java 21 and Maven 3.9.11. Remove older QQQ BOM imports and `qqq.version` overrides when adopting this candidate. Applications choose their production QBit versions.
+Use Java 21 and Maven 3.9.11. Remove older QQQ BOM imports and `qqq.version` overrides when adopting this parent. Applications choose their production QBit versions.
 
-## Verify a candidate
+## Verify the parent
 
-Install the matching QQQ reactor first. Run these commands from the parent checkout with the same Maven repository settings.
+Configure Maven to resolve QQQ 4.3.1 from the [QRun-IO Maven registry](https://git.kof22.com/api/packages/QRun-IO/maven). Run these commands from the parent checkout with the same Maven repository settings.
 
 ```sh
 mvn -B clean install
 python scripts/check-parent-consumer.py
 ```
 
-The consumer test uses a temporary standalone child. It checks Core and guardrails versions on the actual test classpath, then verifies that a malformed stand-in marker and an invalid source header fail their respective checks. Pass Maven options after `--` to use an isolated repository. The Gitea build runs in verify-only mode.
+The consumer test uses a temporary standalone child. It checks Core and guardrails versions on the actual test classpath, then verifies that a malformed stand-in marker and an invalid source header fail their respective checks. Pass Maven options after `--` to use an isolated repository. Branch builds only verify. The protected `v3.0.0` release signs the parent POM and guardrails before publication.
 
 ## Build rules
 
@@ -129,11 +129,11 @@ this guard automatically.
 
 Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-## Build, install and use the QQQ 4.3 candidate
+## Build and install with QQQ 4.3.1
 
-Use Java 21. Make sure Maven can resolve QQQ 4.3.0-RC.1.
-Run `mvn -B install` from the repository root to test and install the candidate locally.
-Use `com.kingsrook:qbit-build-parent:3.0.0-RC.1` as the parent of a child project. Run `python scripts/check-parent-consumer.py` to test the installed parent and guardrails together.
+Use Java 21. Make sure Maven can resolve QQQ 4.3.1.
+Run `mvn -B install` from the repository root to test and install the project locally.
+Use `com.kingsrook:qbit-build-parent:3.0.0` as the parent of a child project. Run `python scripts/check-parent-consumer.py` to test the installed parent and guardrails together.
 
 The release target is the Product tier of KofTwentyTwo standards 1.2.1. Certification is pending.
 See [contribution guidelines](CONTRIBUTING.md) and [security reporting and support](SECURITY.md).
