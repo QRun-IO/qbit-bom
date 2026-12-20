@@ -16,6 +16,7 @@ import java.util.jar.JarOutputStream;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -29,6 +30,21 @@ class GuardrailChecksTest
 {
    @TempDir
    Path temporary;
+
+
+   /***************************************************************************
+    ** Guardrails must ship its own repository notices alongside the rules.
+    ***************************************************************************/
+   @Test
+   void packagesRepositoryNotices() throws Exception
+   {
+      Path classes = Path.of(GuardrailChecks.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+      for(String file : List.of("LICENSE", "NOTICE"))
+      {
+         assertArrayEquals(Files.readAllBytes(Path.of("..", file)), Files.readAllBytes(classes.resolve("META-INF").resolve(file)), file);
+      }
+      assertTrue(Files.isRegularFile(classes.resolve("com/kingsrook/qbits/guardrails/checkstyle.xml")));
+   }
 
 
    /***************************************************************************

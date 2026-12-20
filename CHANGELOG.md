@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0]
+
+### Security
+
+Guardrails uses Maven Artifact 3.9.16 to resolve Plexus Utils 3.6.1 and address [CVE-2025-67030](https://github.com/advisories/GHSA-6fmv-xxpf-w3cw). The Maven runner remains at 3.9.11.
+
+### Release verification
+
+The [EX-0023 exception](https://git.kof22.com/KofTwentyTwo/standards/src/branch/main/exceptions/register.md#ex-0023) covers this version only. The Gitea release includes SHA256SUMS and a CycloneDX 1.6 inventory. The protected signing service was unavailable, so there are no signed provenance or inventory attestations. Verify the signed tag and compare the Maven downloads with the independent rebuild.
+
+### Changed
+- Pair the build parent and guardrails 3.0.0 with the QQQ 4.3.1 BOM and Java 21 release targeting.
+- Enforce the architecture checks by default. Setting `qbit.guardrails.skip=false` now keeps them enabled.
+- Load Checkstyle 14.3.0 rules from the guardrails JAR during validation, including test sources.
+- Include the repository LICENSE and NOTICE in the guardrails JAR.
+- Resolve Maven revision placeholders before installation and verify the installed parent with a standalone consumer.
+
 ## [2.3.0-RC.2] - 2026-12-07
 
 ### Changed
