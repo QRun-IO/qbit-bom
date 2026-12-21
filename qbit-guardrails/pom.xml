@@ -33,7 +33,7 @@
       </developer>
    </developers>
    <properties>
-      <revision>2.3.0-RC.2</revision>
+      <revision>3.0.0</revision>
       <maven.compiler.release>21</maven.compiler.release>
       <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
       <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
@@ -54,16 +54,49 @@
          <groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter-api</artifactId>
       </dependency>
       <dependency>
-         <groupId>org.apache.maven</groupId><artifactId>maven-artifact</artifactId><version>3.9.11</version>
+         <groupId>org.apache.maven</groupId><artifactId>maven-artifact</artifactId><version>3.9.16</version>
       </dependency>
       <dependency>
          <groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter-engine</artifactId><scope>test</scope>
       </dependency>
    </dependencies>
    <build>
+      <!-- Guardrails cannot inherit the parent that depends on it. -->
+      <resources>
+         <resource>
+            <directory>src/main/resources</directory>
+         </resource>
+         <resource>
+            <directory>${project.basedir}/..</directory>
+            <targetPath>META-INF</targetPath>
+            <includes>
+               <include>LICENSE</include>
+               <include>NOTICE</include>
+            </includes>
+            <filtering>false</filtering>
+         </resource>
+      </resources>
       <plugins>
          <plugin>
-            <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.11.0</version>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>flatten-maven-plugin</artifactId>
+            <version>1.7.3</version>
+            <inherited>false</inherited>
+            <configuration>
+               <flattenMode>resolveCiFriendliesOnly</flattenMode>
+               <updatePomFile>true</updatePomFile>
+               <flattenedPomFilename>target/flattened-pom.xml</flattenedPomFilename>
+            </configuration>
+            <executions>
+               <execution>
+                  <id>flatten</id>
+                  <phase>process-resources</phase>
+                  <goals><goal>flatten</goal></goals>
+               </execution>
+            </executions>
+         </plugin>
+         <plugin>
+            <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version>
          </plugin>
          <plugin>
             <groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.6</version>
