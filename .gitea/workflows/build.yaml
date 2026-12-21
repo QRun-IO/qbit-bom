@@ -92,9 +92,7 @@ jobs:
     uses: self:KofTwentyTwo/ci-workflows/.gitea/workflows/release-maven.yaml@d9e39d9daf6152540b8a0132f08dc17b38b232cf
     permissions:
       contents: write
-      packages: write
-    secrets:
-      PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
+      packages: read
     with:
       prebuild: |
         set -eu
@@ -108,7 +106,23 @@ jobs:
       checkstyle: false
       forbid-snapshots: true
       verify-reproducible: true
-      release-files: qbit-guardrails/target/qbit-guardrails-3.0.0.jar
-      publish-packages: true
+      verified-draft: true
+      publish-packages: false
       publish-central: false
-      publish-release: true
+      publish-release: false
+      reactor-modules: |
+        qbit-guardrails qbit-guardrails
+        . qbit-build-parent pom
+
+  publish:
+    if: github.event_name == 'push' && github.repository == 'QRun-IO/qbit-bom' && github.ref == 'refs/tags/v3.0.0' && needs.release.result == 'success' && needs.release.outputs.manifest-sha256 != ''
+    needs: release
+    uses: self:KofTwentyTwo/ci-workflows/.gitea/workflows/release-maven-ex0023.yaml@33f0dff2641a65b9f78a325a4b2d5e5e91ff8cb8
+    permissions:
+      actions: read
+      contents: write
+      packages: write
+    with:
+      manifest-sha256: ${{ needs.release.outputs.manifest-sha256 }}
+    secrets:
+      PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }}

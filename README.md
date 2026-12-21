@@ -35,7 +35,9 @@ mvn -B clean install
 python scripts/check-parent-consumer.py
 ```
 
-The consumer test uses a temporary standalone child. It checks Core and guardrails versions on the actual test classpath, then verifies that a malformed stand-in marker and an invalid source header fail their respective checks. Pass Maven options after `--` to use an isolated repository. Branch builds only verify. The protected `v3.0.0` release signs the parent POM and guardrails before publication.
+The consumer test uses a temporary standalone child. It checks Core and guardrails versions on the actual test classpath, then verifies that a malformed stand-in marker and an invalid source header fail their respective checks. Pass Maven options after `--` to use an isolated repository. Branch builds only verify. For the proposed v3.0.0 release under [EX-0023](https://git.kof22.com/KofTwentyTwo/standards/src/branch/main/exceptions/register.md#ex-0023), the maintainer signs the tag. The release provides checksums and CycloneDX inventories without signed artifact or inventory attestations.
+
+Verify the tag with `git verify-tag v3.0.0` using the trusted maintainer key. Download the release assets into one directory and run `sha256sum --check SHA256SUMS` there. Compare both POMs and the Guardrails JAR from Maven with those files and with a clean build of the tagged commit. Checksums alone cannot prove who built the files.
 
 ## Build rules
 
